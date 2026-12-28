@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: fieldline
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: ohio
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: FIELDLINE_SECRET_KEY
+        generateValue: true
+      - key: FIELDLINE_DEMO_PASSWORD
+        sync: false
+      - key: FIELDLINE_LLM
+        value: tools_only

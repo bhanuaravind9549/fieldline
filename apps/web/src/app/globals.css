@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #f4f6f9;
+  color: #122033;
+}
+
+body {
+  background-image:
+    linear-gradient(180deg, #ffffff 0%, #f4f6f9 220px),
+    radial-gradient(900px 420px at 100% 0%, rgba(208, 18, 45, 0.08), transparent 55%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c5ccd6 transparent;
+}
+
+@layer components {
+  .data-table th {
+    @apply whitespace-nowrap border-l border-line px-4 py-2.5 align-bottom font-medium leading-4;
+  }
+  .data-table th:first-child,
+  .data-table td:first-child {
+    @apply border-l-0 pl-5;
+  }
+  .data-table th:last-child,
+  .data-table td:last-child {
+    @apply pr-5;
+  }
+  .data-table td {
+    @apply px-4 py-3 align-top;
+  }
+  .data-table th .sub {
+    @apply mt-0.5 block font-normal normal-case tracking-normal text-mute/80;
+  }
+}
+
+::selection {
+  background: #d0122d;
+  color: #ffffff;
+}
